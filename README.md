@@ -76,6 +76,18 @@ vercel dev
 
 Active portfolio project. Features and implementation may continue to evolve.
 
+## How I test the source behind a result
+
+A reader should be able to tell what evidence the analyzer received. I work backward from the label in the result to the text available to the model. The [automated tests](api/analyze.test.js#L66-L139) use simulated responses to distinguish three cases.
+
+| Input condition | Expected behavior |
+| --- | --- |
+| The publisher page is unavailable and Crossref supplies a matching abstract | Identify the source as an abstract and include the provider. |
+| An open full-text copy is available through Europe PMC | Identify full-text access and include the body of the article. |
+| The analysis is valid JSON but lacks required sections | Reject the incomplete result. |
+
+These checks cover source selection and response structure. A reader still needs to verify the scientific claims. [Read my case study](https://ryanguidry.com/work/synaptic-insight-engine).
+
 ## Author
 
 Ryan Guidry
